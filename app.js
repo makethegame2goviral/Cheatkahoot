@@ -1,3 +1,6 @@
+(() => {
+"use strict";
+
 const SUPABASE_URL = "https://sxrcbmwjoksgrnfaaobo.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0zjOewOYn7k98vCZo6qC_g_oniLk1Mn";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -140,3 +143,5 @@ $("stop").addEventListener("click",()=>{running=false;$("start").disabled=false;
 $("next").addEventListener("click",()=>{if(!running)return;if(index<demoQuestions.length-1){index++;renderDemo();}else{$("question").textContent="Alle Demo-Fragen abgeschlossen.";$("answers").replaceChildren();$("counter").textContent="Fertig";$("next").disabled=true;$("reveal").disabled=true;$("feedback").textContent="Der lokale Testlauf ist abgeschlossen."; }});
 $("reveal").addEventListener("click",()=>{if(!running||answered)return;chooseDemo(demoQuestions[index].correct);$("feedback").textContent="Lösung eingeblendet. Die Auswahl wurde nur lokal simuliert.";});
 document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===tab));document.querySelectorAll("#play,#security").forEach(p=>p.classList.toggle("hidden",p.id!==tab.dataset.tab));}));
+
+})();
