@@ -1,86 +1,27 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827"><title>QuizLab – Test-Dashboard</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10172a"><title>QuizLab – Fragenleser</title>
+<link rel="stylesheet" href="style.css?v=ocr1">
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar">
-      <div class="brand"><span class="logo">Q</span><div><strong>QuizLab</strong><small>Eigene Quiz-Testumgebung</small></div></div>
-      <span class="status" id="connectionStatus"><i></i> Verbindung wird geprüft …</span>
-    </header>
-    <section class="intro">
-      <p class="eyebrow">QUIZ-SICHERHEIT & QA</p><h1>Dein Test-Dashboard</h1>
-      <p>Erstelle eigene Testrunden, speichere Fragen sicher und teste Abläufe in deiner eigenen Umgebung – ohne Verbindung zu echten Kahoot-Live-Spielen.</p>
-    </section>
-
-    <section class="panel auth-panel">
-      <div class="panel-head"><div><p class="eyebrow">SUPABASE-KONTO</p><h2>Login & Registrierung</h2></div><span class="tag" id="authState">Nicht angemeldet</span></div>
-      <p id="authMessage" class="feedback" aria-live="polite">Melde dich an oder erstelle einen Account, um eigene Testrunden zu speichern.</p>
-      <div id="authForm">
-        <div class="auth-grid">
-          <label>E-Mail-Adresse<input id="email" type="email" autocomplete="email" placeholder="du@beispiel.de"></label>
-          <label>Passwort<input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="Mindestens 8 Zeichen"></label>
-        </div>
-        <div class="actions"><button id="signIn" class="primary" type="button">Einloggen</button><button id="signUp" class="secondary" type="button">Account erstellen</button></div>
-      </div>
-      <div id="signedIn" class="hidden"><p id="userEmail" class="muted"></p><button id="signOut" class="secondary" type="button">Abmelden</button></div>
-    </section>
-
-    <section id="workspace" class="panel hidden">
-      <div class="panel-head"><div><p class="eyebrow">DEINE DATENBANK</p><h2>Eigene Testrunden</h2></div><span class="tag">Privat gespeichert</span></div>
-      <div class="auth-grid">
-        <label>Titel der neuen Testrunde<input id="roundTitle" maxlength="120" placeholder="z. B. QA-Test Dezember"></label>
-        <div class="field-end"><button id="createRound" class="primary" type="button">Testrunde erstellen</button></div>
-      </div>
-      <p id="roundMessage" class="feedback" aria-live="polite"></p>
-      <div id="roundList" class="round-list"><p class="muted">Deine gespeicherten Testrunden werden geladen …</p></div>
-      <div class="divider-line"></div>
-      <h3>Frage zur ausgewählten Runde hinzufügen</h3>
-      <p class="muted">Wähle zuerst eine deiner Testrunden aus.</p>
-      <input id="selectedRound" type="hidden">
-      <label>Frage<input id="newQuestion" maxlength="500" placeholder="Deine Testfrage"></label>
-      <div class="auth-grid">
-        <label>Antwort A<input id="opt0" maxlength="160" placeholder="Antwort A"></label>
-        <label>Antwort B<input id="opt1" maxlength="160" placeholder="Antwort B"></label>
-        <label>Antwort C (optional)<input id="opt2" maxlength="160" placeholder="Antwort C"></label>
-        <label>Antwort D (optional)<input id="opt3" maxlength="160" placeholder="Antwort D"></label>
-      </div>
-      <div class="auth-grid">
-        <label>Richtige Antwort<select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
-        <div class="field-end"><button id="addQuestion" class="primary" type="button">Frage speichern</button></div>
-      </div>
-      <div id="savedQuestions" class="round-list"></div>
-    </section>
-
-    <nav class="tabs" aria-label="Dashboard-Bereiche">
-      <button class="tab active" data-tab="play" type="button">Quiz-Test</button>
-      <button class="tab" data-tab="security" type="button">Sicherheitscheck</button>
-    </nav>
-    <section id="play" class="panel">
-      <div class="panel-head"><div><p class="eyebrow">SIMULIERTE RUNDE</p><h2>Beispiel-Fragen testen</h2></div><span class="tag">Lokale Demo</span></div>
-      <label for="pin">Demo-PIN</label>
-      <div class="join-row"><input id="pin" inputmode="numeric" maxlength="8" value="123456"><button id="start" class="primary" type="button">Test starten</button><button id="stop" class="secondary" type="button" disabled>Stop</button></div>
-      <div class="question-card"><div class="question-meta"><span id="counter">Noch nicht gestartet</span><span id="timer">—</span></div><h3 id="question">Starte den Test, um eine Beispielfrage zu laden.</h3><div id="answers" class="answers"></div><p id="feedback" class="feedback" aria-live="polite">Die Demo läuft lokal im Browser.</p></div>
-      <div class="actions"><button id="next" class="secondary" type="button" disabled>Nächste Frage</button><button id="reveal" class="text-button" type="button" disabled>Lösung anzeigen</button></div>
-    </section>
-    <section id="security" class="panel hidden">
-      <div class="panel-head"><div><p class="eyebrow">CHECKLISTE</p><h2>Sicherheitscheck</h2></div><span class="tag">Manuelle Prüfung</span></div>
-      <p class="muted">Prüfpunkte für deine eigene Quiz-Anwendung und autorisierte Testumgebungen.</p>
-      <div class="checks">
-        <label><input type="checkbox"> Richtige Antworten werden serverseitig geprüft und nicht vorzeitig an andere Clients gesendet.</label>
-        <label><input type="checkbox"> Test- und Produktionsdaten sind getrennt.</label>
-        <label><input type="checkbox"> PINs haben Ablaufzeiten und Rate-Limits.</label>
-        <label><input type="checkbox"> API-Endpunkte prüfen Authentifizierung und Berechtigungen.</label>
-        <label><input type="checkbox"> Logs enthalten keine Passwörter oder geheimen Schlüssel.</label>
-        <label><input type="checkbox"> Row Level Security ist für sensible Tabellen aktiviert.</label>
-      </div>
-      <p class="note">Nur Systeme und Konten testen, für die du eine ausdrückliche Berechtigung hast.</p>
-    </section>
-    <footer>QuizLab · Eigene QA-Testumgebung · Keine Verbindung zu Kahoot</footer>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js?v=20261222-2"></script>
+<main class="shell">
+<header class="topbar"><div class="brand"><span class="logo">Q</span><div><strong>QuizLab</strong><small>OCR-Labor für eigene Quizze</small></div></div><span class="status">Lokale Verarbeitung</span></header>
+<section class="intro"><p class="eyebrow">QUIZLAB · OCR & QA</p><h1>Fragenleser</h1><p>Lade einen Screenshot aus deiner eigenen Quiz- oder Testumgebung hoch. QuizLab erkennt den sichtbaren Text und die Antwortoptionen, damit du sie prüfen und weiterverwenden kannst.</p></section>
+<section class="panel">
+<div class="panel-head"><div><p class="eyebrow">SCREENSHOT-ANALYSE</p><h2>Frage aus Bild erkennen</h2></div><span class="tag">OCR</span></div>
+<p class="muted">Nur für eigene Quizze oder ausdrücklich autorisierte Tests. Keine Verbindung zu Kahoot-Live-Runden, keine versteckten Antworten und keine automatischen Klicks.</p>
+<label class="upload" for="imageFile"><span class="upload-icon">＋</span><strong>Screenshot auswählen</strong><small>PNG, JPG oder WEBP</small><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<div id="previewWrap" class="preview hidden"><img id="preview" alt="Vorschau des ausgewählten Screenshots"></div>
+<div class="actions"><button id="readImage" class="primary" type="button" disabled>Text erkennen</button><button id="clear" class="secondary" type="button">Zurücksetzen</button></div>
+<div id="progress" class="feedback" aria-live="polite">Wähle ein Bild aus, um zu beginnen.</div>
+<label for="recognized">Erkannter Text</label><textarea id="recognized" rows="9" placeholder="Hier erscheint die erkannte Frage samt sichtbaren Antwortoptionen …"></textarea>
+<p class="note">Die Bilder werden in diesem Browser verarbeitet und nicht an QuizLab-Server hochgeladen. OCR kann sich verlesen – prüfe den erkannten Text.</p>
+</section>
+<section class="panel info"><p class="eyebrow">WIE ES FUNKTIONIERT</p><h2>Dein eigener QA-Ablauf</h2><ol><li>Screenshot aus deiner eigenen Testumgebung auswählen.</li><li>„Text erkennen“ starten.</li><li>Erkannten Text prüfen und bei Bedarf korrigieren.</li><li>Den Text für deine Testdokumentation übernehmen.</li></ol></section>
+<footer>QuizLab · OCR für eigene und autorisierte Testumgebungen</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="app.js?v=ocr1"></script>
 </body></html>
