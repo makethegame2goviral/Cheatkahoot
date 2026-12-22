@@ -1,19 +1,17 @@
 # QuizLab – sicheres Quiz-Test-Dashboard
 
-Eine responsive, lokal laufende Demo zum Testen von Quizfragen, Antwortauswertung und QA-Checklisten.
+Responsive Testoberfläche für eigene Quizrunden auf iPad und Desktop.
 
-## Starten
-Einfach `index.html` im Browser öffnen. Es werden keine Pakete, Konten oder API-Schlüssel benötigt.
+## Start
+Öffne `index.html` über einen statischen Webserver oder GitHub Pages. Erstelle ein Konto mit E-Mail und Passwort, melde dich an und erstelle eigene Testrunden samt Fragen und Testlösungen.
 
-## Bereiche
-- **Quiz-Test:** simulierte Fragen, lokale Antwortauswertung sowie Start/Stop.
-- **Sicherheitscheck:** Checkliste für eine eigene Quiz-Anwendung bzw. ausdrücklich autorisierte Testumgebung.
+## Backend
+- Supabase-Projekt WCZ
+- Edge Function `quizlab-api` mit JWT-Prüfung
+- Daten liegen im nicht exponierten Schema `quizlab`
+- Jede Runde ist einem angemeldeten Konto zugeordnet
+- Der Service-Key bleibt ausschließlich serverseitig
+- Im Browser wird nur ein Publishable Key verwendet
 
-## Wichtige Grenze
-Dieses Projekt verbindet sich **nicht** mit Kahoot und tritt keinen echten Live-Spielen bei. Es liest keine fremden Live-Fragen aus und klickt keine Antworten in fremden Spielen. Die Beispieldaten dienen ausschließlich zum Testen der eigenen Oberfläche.
-
-## Supabase später anbinden
-Für eine eigene Testanwendung kann Supabase verwendet werden. Lege dafür getrennte Testtabellen und passende Row Level Security (RLS)-Policies an. Niemals den Service-Role-Key oder andere Geheimnisse in `app.js`, HTML oder ein öffentliches GitHub-Repository schreiben. Privilegierte Zugriffe gehören in eine geschützte Edge Function oder einen eigenen Server.
-
-## Deployment
-Das Projekt kann als statische Website gehostet werden, z. B. über GitHub Pages.
+## Sicherheit
+Die Anwendung dient ausschließlich eigenen oder ausdrücklich autorisierten Quiztests. Sie verbindet sich nicht mit Kahoot-Live-Spielen, liest keine fremden Live-Fragen aus und automatisiert keine Antworten auf fremden Quizplattformen.
